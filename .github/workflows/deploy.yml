@@ -1,0 +1,45 @@
+# .github/workflows/deploy.yml
+name: Payment API Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write # Required for AWS OIDC authentication
+      contents: read
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Configure AWS Credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::872582135696:role/GitHubActionsWorkflowRole
+          aws-region: us-east-1
+
+      - name: Login to Amazon ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build, Tag & Push
+        env:
+          REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+          REPOSITORY: payment-api
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          docker build -t $REGISTRY/$REPOSITORY:$IMAGE_TAG .
+          docker push $REGISTRY/$REPOSITORY:$IMAGE_TAG
+
+      - name: Update Kubeconfig
+        run: |
+          aws eks update-kubeconfig --name payment-api-cluster --region us-east-1
+
+      - name: Apply Kubernetes Deployment
+        run: |
+          # Use envsubst or sed to update the YAML image tag on-the-fly
+          sed -i "s|image:.*|image: ${{ steps.login-ecr.outputs.registry }}/payment-api:${{ github.sha }}|g" k8s/deployment.yaml
+          kubectl apply -f k8s/
