@@ -1,0 +1,30 @@
+# playbook.yml
+- name: Configure Edge reverse-proxy gateway
+  hosts: gateway_servers
+  become: yes
+  vars_files:
+    - vars.yml
+  tasks:
+    - name: Install Nginx
+      apt:
+        name: nginx
+        state: present
+        update_cache: yes
+
+    - name: Apply secure Nginx configuration template
+      template:
+        src: templates/nginx.conf.j2
+        dest: /etc/nginx/sites-available/default
+      notify: Reload Nginx
+
+    - name: Ensure Nginx is running and enabled
+      service:
+        name: nginx
+        state: started
+        enabled: yes
+
+  handlers:
+    - name: Reload Nginx
+      service:
+        name: nginx
+        state: reloaded

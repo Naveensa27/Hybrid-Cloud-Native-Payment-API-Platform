@@ -1,0 +1,3 @@
+ansible-vault create vars/vault.yml
+# Inside this vault:
+# vault_db_password: "super_secret_payment_db_password"
