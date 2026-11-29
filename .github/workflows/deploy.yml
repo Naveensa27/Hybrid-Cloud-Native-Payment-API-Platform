@@ -18,7 +18,7 @@ jobs:
       - name: Configure AWS Credentials (OIDC)
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: arn:aws:iam::872582135696:role/GitHubActionsWorkflowRole
+          role-to-assume: arn:aws:iam::872582135696:role/AssumeRoleWithWebIdentity
           aws-region: us-east-1
 
       - name: Login to Amazon ECR
