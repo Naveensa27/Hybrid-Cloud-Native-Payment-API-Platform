@@ -1,0 +1,34 @@
+# Terraform generated files and local state
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+
+# Local Terraform variables and CLI configuration (keep .terraform.lock.hcl tracked)
+*.tfvars
+*.tfvars.json
+.terraformrc
+terraform.rc
+
+# Local credentials and secret files
+.env
+.env.*
+!.env.example
+**/vault.yml
+**/vault.yaml
+vault-password-file
+*.pem
+*.key
+
+# Local Kubernetes configuration
+kubeconfig
+kubeconfig.*
+
+# Ansible local files
+*.retry
+
+# Python cache
+__pycache__/
+*.py[cod]
