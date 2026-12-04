@@ -4,7 +4,10 @@ module "eks" {
   version = "~> 20.0"
 
   cluster_name    = "payment-api-cluster"
-  cluster_version = "1.30"
+  cluster_version = "1.35"
+
+  cluster_endpoint_public_access           = true
+  enable_cluster_creator_admin_permissions = true
 
   vpc_id     = module.vpc.vpc_id
   subnet_ids = module.vpc.private_subnets
