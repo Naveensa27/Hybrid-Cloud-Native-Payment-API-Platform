@@ -17,7 +17,7 @@ spec:
   template:
     metadata:
       labels:
-        app: payment-api
+        app: payment-api   #The crucial label that ties the Deployment to the Services
     spec:
       serviceAccountName: aws-load-balancer-controller # Leverages OIDC IRSA Role
       containers:
