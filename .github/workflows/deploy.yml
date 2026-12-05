@@ -40,6 +40,6 @@ jobs:
 
       - name: Apply Kubernetes Deployment
         run: |
-          # Use envsubst or sed to update the YAML image tag on-the-fly
           sed -i "s|image:.*|image: ${{ steps.login-ecr.outputs.registry }}/payment-api:${{ github.sha }}|g" k8s/deployment.yaml
           kubectl apply -f k8s/
+          kubectl rollout status deployment/payment-api --timeout=120s
