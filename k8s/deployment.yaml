@@ -22,7 +22,7 @@ spec:
       serviceAccountName: aws-load-balancer-controller # Leverages OIDC IRSA Role
       containers:
       - name: payment-api
-        image: 872582135696.dkr.ecr.us-east-1.amazonaws.com/payment-api:latest
+        image: 872582135696.dkr.ecr.us-east-1.amazonaws.com/payment-api:bf820ae47a1ccec67d95519618bc95e3a38b07de
         ports:
         - containerPort: 8080
         resources:
