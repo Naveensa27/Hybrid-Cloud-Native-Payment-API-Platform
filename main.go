@@ -7,7 +7,8 @@ import (
 
 func main() {
 	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		fmt.Fprintln(w, "Payment API Platform is running")
+		fmt.Fprintln(w, "Payment API Platform is running and features are comming soon!")
+		fmt.Fprintln(w, "Team Admin")
 	})
 
 	http.HandleFunc("/payment", func(w http.ResponseWriter, r *http.Request) {
