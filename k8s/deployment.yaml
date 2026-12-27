@@ -13,7 +13,7 @@ spec:
       maxUnavailable: 0
   selector:
     matchLabels:
-      app: payment-api
+      app: payment-api  # must match the label in the pod template below for the service to route traffic correctly
   template:
     metadata:
       labels:
