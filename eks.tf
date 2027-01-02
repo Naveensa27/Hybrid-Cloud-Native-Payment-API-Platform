@@ -15,8 +15,8 @@ module "eks" {
   eks_managed_node_groups = {
     standard = {
       min_size     = 1
-      max_size     = 4
-      desired_size = 2
+      max_size     = 2
+      desired_size = 1
 
       instance_types = ["c7i-flex.large"]
       capacity_type  = "ON_DEMAND"
