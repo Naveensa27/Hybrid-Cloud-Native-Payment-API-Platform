@@ -1,5 +1,5 @@
 resource "aws_eks_access_entry" "github_actions" {
-  cluster_name  = "payment-api-cluster"
+  cluster_name  = module.eks.cluster_name
   principal_arn = "arn:aws:iam::872582135696:role/AssumeRoleWithWebIdentity"
   type          = "STANDARD"
 }
